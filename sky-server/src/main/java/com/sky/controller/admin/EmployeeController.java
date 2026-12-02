@@ -79,9 +79,15 @@ public class EmployeeController {
 
     }
     @GetMapping("/page")
+    @ApiOperation(value = "分页查询")
     public Result SelectByPage(EmployeePageQueryDTO employeePageQueryDTO){
         PageResult pageResult = employeeService.SelectByPage(employeePageQueryDTO);
         return Result.success(pageResult);
+    }
+@PostMapping("/status/{status}")
+    public Result useOrStop(@PathVariable("status") Integer status,@RequestParam("id") Long id){
+        employeeService.useOrStop(status,id);
+        return Result.success();
     }
 
 }

@@ -23,4 +23,6 @@ public interface EmployeeMapper {
     void insertNewEmp(Employee employee);
 
     Page SelectByPage(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void update(Employee employee);
 }

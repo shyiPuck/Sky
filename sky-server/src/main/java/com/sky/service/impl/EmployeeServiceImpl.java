@@ -90,4 +90,11 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(total,list);
     }
 
+    @Override
+    public void useOrStop(Integer status, Long id) {
+        Employee employee = Employee.builder().id(id).status(status).
+                updateTime(LocalDateTime.now()).build();
+        employeeMapper.update(employee);
+    }
+
 }
