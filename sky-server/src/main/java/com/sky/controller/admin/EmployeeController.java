@@ -89,5 +89,17 @@ public class EmployeeController {
         employeeService.useOrStop(status,id);
         return Result.success();
     }
+@GetMapping("/{id}")
+@ApiOperation(value = "根据ID查询")
+    public Result selectById(@PathVariable Long id){
+        Employee employee = employeeService.selectById(id);
+        return Result.success(employee);
+    };
+    @PutMapping
+    @ApiOperation(value = "修改员工信息")
+    public Result updateEmpMessage(@RequestBody Employee employee){
+        employeeService. updateEmpMessage(employee);
+        return Result.success();
+    }
 
 }

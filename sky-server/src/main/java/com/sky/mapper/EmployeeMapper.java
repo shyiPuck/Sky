@@ -22,7 +22,9 @@ public interface EmployeeMapper {
         " values (#{name},#{username},#{password},#{phone},#{sex},#{idNumber},#{createTime},#{updateTime},#{createUser},#{updateUser})")
     void insertNewEmp(Employee employee);
 
-    Page SelectByPage(EmployeePageQueryDTO employeePageQueryDTO);
+    Page SelectBypage(EmployeePageQueryDTO employeePageQueryDTO);
 
     void update(Employee employee);
+
+    Employee Select(Employee employee);
 }

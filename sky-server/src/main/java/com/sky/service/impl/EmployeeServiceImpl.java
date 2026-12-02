@@ -21,9 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 import com.github.pagehelper.Page;
 
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -84,7 +82,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public PageResult SelectByPage(EmployeePageQueryDTO employeePageQueryDTO) {
         PageHelper.startPage(employeePageQueryDTO.getPage(),employeePageQueryDTO.getPageSize());
-        Page<Employee> page = employeeMapper.SelectByPage(employeePageQueryDTO);
+        Page<Employee> page = employeeMapper.SelectBypage(employeePageQueryDTO);
         Long total = page.getTotal();
         List<Employee> list = page.getResult();
         return new PageResult(total,list);
@@ -94,6 +92,21 @@ public class EmployeeServiceImpl implements EmployeeService {
     public void useOrStop(Integer status, Long id) {
         Employee employee = Employee.builder().id(id).status(status).
                 updateTime(LocalDateTime.now()).build();
+        employeeMapper.update(employee);
+    }
+
+    @Override
+    public Employee selectById(Long id) {
+        Employee employee = Employee.builder().id(id).build();
+        Employee e = employeeMapper.Select(employee);
+        e.setPassword("666bugeikan");//提供安全性
+        return e;
+    }
+
+    @Override
+    public void updateEmpMessage(Employee employee) {
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
         employeeMapper.update(employee);
     }
 

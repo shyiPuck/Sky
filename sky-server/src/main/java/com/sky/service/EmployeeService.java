@@ -20,4 +20,9 @@ public interface EmployeeService {
     PageResult SelectByPage(EmployeePageQueryDTO employeePageQueryDTO);
 
     void useOrStop(Integer status, Long id);
+
+    Employee selectById(Long id);
+
+    void updateEmpMessage(Employee employee);
+
 }
